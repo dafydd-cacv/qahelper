@@ -42,15 +42,13 @@
         }
 
         header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
-        .header-symbol { font-size: 2rem; }
 
         main { flex: 1; width: 100%; max-width: var(--max-width); margin: 1rem auto; padding: 0 0.5rem; }
 
         .content-area {
             background-color: var(--color-white);
             border: 1px solid #D1D5DB;
-            padding: 2rem;
-            min-height: 300px;
+            padding: 1.5rem;
         }
 
         .qa-grid {
@@ -67,7 +65,6 @@
 
         .qa-box {
             border: 2px solid #E5E7EB;
-            padding: 0; 
             background-color: #F9FAFB;
             display: flex;
             flex-direction: column;
@@ -86,52 +83,31 @@
             display: grid;
             grid-template-columns: 1fr 1fr; 
             gap: 1rem;
-            flex: 1;
-            align-items: stretch;
         }
 
-        .questions-col {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
+        .questions-col { display: flex; flex-direction: column; gap: 0.5rem; }
+        .notes-col { display: flex; flex-direction: column; gap: 0.5rem; }
 
-        .notes-col {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .question-card {
-            background: #fff;
-            border: 1px solid #ccc;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-        }
+        .question-card { background: #fff; border: 1px solid #ccc; }
 
         .question-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0.25rem 0.5rem;
-            background: #fff;
             min-height: 36px;
         }
-        
+
         .question-title-area {
             flex: 1;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            padding-right: 0.5rem;
             user-select: none;
         }
 
-        .question-title-text {
-            font-weight: 700;
-            font-size: 0.8rem;
-            color: #333;
-        }
+        .question-title-text { font-weight: 700; font-size: 0.8rem; }
 
         .expand-icon {
             display: flex;
@@ -140,21 +116,16 @@
             width: 18px;
             height: 18px;
             background-color: #9CA3AF; 
-            color: #FFFFFF; 
+            color: #fff; 
             font-size: 14px;
             font-weight: bold;
-            line-height: 1;
         }
-
         .expand-icon::after { content: '+'; }
         .question-card.expanded .expand-icon::after { content: '−'; }
 
-        .question-controls {
-            display: flex;
-            gap: 0.25rem;
-            flex-shrink: 0;
-        }
+        .question-controls { display: flex; gap: 0.25rem; }
 
+        /* BUTTON STYLES RESTORED TO COLOR BY DEFAULT */
         .btn-qa {
             width: 24px;
             height: 24px;
@@ -165,17 +136,17 @@
             align-items: center;
             justify-content: center;
             font-size: 0.85rem;
-            transition: all 0.2s;
+            transition: transform 0.1s;
         }
-
         .btn-qa:hover { transform: scale(1.1); }
-        .btn-qa.yes { color: #16a34a; border-color: #cbd5e1; }
-        .btn-qa.no { color: #dc2626; border-color: #cbd5e1; }
-        .btn-qa.na { color: #9ca3af; border-color: #cbd5e1; }
 
-        .btn-qa.yes.selected { background-color: #16a34a; border-color: #16a34a; color: white; }
-        .btn-qa.no.selected { background-color: #dc2626; border-color: #dc2626; color: white; }
-        .btn-qa.na.selected { background-color: #9ca3af; border-color: #6b7280; color: white; }
+        .btn-qa.yes { color: #16a34a; border-color: #16a34a; }
+        .btn-qa.no { color: #dc2626; border-color: #dc2626; }
+        .btn-qa.na { color: #9ca3af; border-color: #9ca3af; }
+
+        .btn-qa.yes.selected { background-color: #16a34a; color: white; }
+        .btn-qa.no.selected { background-color: #dc2626; color: white; }
+        .btn-qa.na.selected { background-color: #9ca3af; color: white; }
 
         .question-body {
             display: none;
@@ -183,12 +154,8 @@
             border-top: 1px solid #eee;
             background-color: #fafafa;
             font-size: 0.9rem;
-            line-height: 1.5;
         }
-
-        .question-card.expanded .question-body {
-            display: block;
-        }
+        .question-card.expanded .question-body { display: block; }
 
         .info-link {
             display: inline-block;
@@ -199,36 +166,18 @@
             font-weight: 600;
         }
 
-        details[name="longer-info"] {
-            margin-top: 10px; 
-            background: #fff; 
-            border: 1px solid #ccc; 
-            padding: 0.5rem;
-        }
-        details[name="longer-info"] summary {
-            cursor: pointer; 
-            font-weight: 600; 
-            font-size: 0.85rem; 
-            color: var(--color-main);
-            outline: none;
-        }
-        details[name="longer-info"] .longer-content {
-            margin-top: 0.5rem; 
-            font-size: 0.85rem; 
-            color: #444;
-        }
+        details summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--color-main); margin-top: 5px; }
+        .longer-content { margin-top: 0.5rem; font-size: 0.85rem; color: #444; }
 
         .notes-textarea {
-            flex: 1; 
-            width: 100%; 
-            min-height: 250px; 
-            height: 100%; 
-            border: 1px solid #ccc; 
-            padding: 0.75rem; 
-            font-family: inherit; 
+            flex: 1;
+            width: 100%;
+            min-height: 400px;
+            border: 1px solid #ccc;
+            padding: 0.75rem;
+            font-family: inherit;
             font-size: 0.9rem;
             resize: vertical;
-            background-color: #fff;
         }
 
         .btn-copy {
@@ -240,463 +189,383 @@
             font-weight: 700;
             font-size: 0.8rem;
             text-transform: uppercase;
-            transition: background 0.2s;
+            margin-top: 5px;
         }
-
         .btn-copy:hover { background-color: var(--color-main); }
-        .btn-copy:active { background-color: var(--color-highlight); }
-
-        footer { 
-            background-color: var(--color-main); 
-            color: var(--color-bg); 
-            padding: 0.25rem 1rem; 
-            margin-top: auto; 
-            border-top: 3px solid var(--color-highlight);
-        }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-container">
-            <h1><span class="header-symbol">✨</span><span>QA helper</span></h1>
-        </div>
-    </header>
+<header>
+    <div class="header-container">
+        <h1>✨ QA helper</h1>
+    </div>
+</header>
 
-    <main>
-        <div class="content-area">
-            <div class="qa-grid">
-                
-                <div class="qa-box">
-                    <div class="qa-box-header">Client Outcome</div>
-                    <div class="qa-box-content">
-                        <div class="questions-col">
-                            
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">GDPR</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ GDPR passed">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- GDPR failed">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
+<main>
+    <div class="content-area">
+        <div class="qa-grid">
+            
+            <div class="qa-box">
+                <div class="qa-box-header">Client Outcome</div>
+                <div class="qa-box-content">
+                    <div class="questions-col">
+                        
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">GDPR</span>
                                 </div>
-                                <div class="question-body">
-                                    <p>Did the adviser follow guidance on Data Protection and all other relevant processes?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.5vywcywy9cub" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            On repeat cases, advisers must seek 3 validations of client details:
-                                            <ul>
-                                                <li>reference number</li><li>client name</li><li>address</li><li>telephone number</li><li>trader name</li>
-                                            </ul>
-                                            An authorised person could be:
-                                            <ul>
-                                                <li>the client</li><li>any third party identified in the correct fields</li>
-                                            </ul>
-                                        </div>
-                                    </details>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ GDPR passed">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- GDPR failed">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
                                 </div>
                             </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Essential info to advise</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Essential information to advise gathered correctly">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Essential information to advise not gathered correctly">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Did the adviser gather all essential information in order to give individual advice?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.5vywcywy9cub" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Establish:
-                                            <ul>
-                                                <li>what the client has contracted for and what the problem is</li>
-                                                <li>who the client has rights against</li>
-                                                <li>what legislation would apply</li>
-                                                <li>where the contract was formed, and if the client has a cancellation period</li>
-                                                <li>if the payment method gave additional protection</li>
-                                                <li>if the client has copies of any advert or listing if the complaint is about misdescription</li>
-                                                <li>any relevant information specific to the issue, such as make and model etc if a car</li>
-                                                <li>any information in Trader Tracking that would affect individual options</li>
-                                                <li>what steps the client has taken so far</li>
-                                                <li>if the client was victim of a rogue trader or scam</li>
-                                            </ul>
-                                        </div>
-                                    </details>
-                                </div>
+                            <div class="question-body">
+                                <p>Did the adviser follow guidance on Data Protection and all other relevant processes?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.5vywcywy9cub" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">On repeat cases, advisers must seek 3 validations of client details:<ul><li>reference number</li><li>client name</li><li>address</li><li>telephone number</li><li>trader name</li></ul>An authorised person could be:<ul><li>the client</li><li>any third party identified in the correct fields</li></ul></div></details>
                             </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Essential info to refer</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Essential information to refer gathered correctly">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Essential information to refer not gathered correctly">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Was enough information available to identify if a referral or transfer to any 3rd party organisation was needed?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.5vywcywy9cub" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Examples:
-                                            <ul>
-                                                <li>checking Trading Standards protocols to see if civil assistance is available</li>
-                                                <li>any information requested by Trading Standards in a Trader Tracking notice</li>
-                                                <li>asking if the client has a copy of an advert they allege is misleading</li>
-                                                <li>asking for full product details for potentially unsafe items</li>
-                                                <li>asking if cancellation information was provided</li>
-                                            </ul>
-                                        </div>
-                                    </details>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Correct law</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Correct legal basis advised">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Incorrect legal basis advised">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Was any legislative based advice that was provided appropriate and correct?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.faumjwx7l7ea" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Apply concepts:
-                                            <ul>
-                                                <li>contract law, CRA, CCRs, CCA</li>
-                                                <li>Burden of proof provided when appropriate</li>
-                                            </ul>
-                                        </div>
-                                    </details>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Correct steps</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Correct steps provided">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Incorrect steps provided">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Did the adviser give practical advice with clear next steps?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.w49urewjpnnz" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Focus on:
-                                            <ul>
-                                                <li>Positioning for complaint progression</li>
-                                                <li>Trader Tracking information</li>
-                                                <li>Criminal enforcement/ADR info</li>
-                                            </ul>
-                                        </div>
-                                    </details>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Easy to understand</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Advice was clear and easy to understand">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Advice was not clear or easy to understand">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Was the contact carried out in a way that was clear and easy to follow?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=kix.pxz1pmv0gr7c" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Advice should be tailored, structured, and free of jargon.
-                                        </div>
-                                    </details>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Barriers addressed</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Barriers to progression addressed">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Barriers to progression not addressed">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Did the adviser address any potential barriers to progression?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.tet7t3thmugg" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Barriers include: remedy entitlement issues, proof of purchase, and practicalities of formal action.
-                                        </div>
-                                    </details>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">OOS correct</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Correctly dealt with as OOS">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Incorrectly dealt with as OOS">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>If out of scope, did the adviser handle it appropriately?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.qz2bezzh7gme" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                    <details name="longer-info">
-                                        <summary>View more information</summary>
-                                        <div class="longer-content">
-                                            Explain remit and signpost to correct organization.
-                                        </div>
-                                    </details>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Behaviour</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Adviser displayed good behaviour">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Adviser displayed unacceptable behaviour">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Was the adviser’s behaviour acceptable throughout?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Call handling</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Call handled well">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Call not handled well">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Did the adviser display acceptable call handling skills?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
                         </div>
-                        <div class="notes-col">
-                            <textarea id="outcomeNotes" class="notes-textarea"></textarea>
-                            <button class="btn-copy" onclick="copyNotes('outcomeNotes')">Copy Outcome Notes</button>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Essential info to advise</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Essential info to advise gathered">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Essential info to advise missing">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Did the adviser gather all essential information in order to give individual advice?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.5vywcywy9cub" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Establish:<ul><li>what the client has contracted for and what the problem is</li><li>who the client has rights against</li><li>what legislation would apply</li><li>where the contract was formed, and if the client has a cancellation period</li><li>if the payment method gave additional protection</li><li>if the client has copies of any advert or listing if the complaint is about misdescription</li><li>any relevant information specific to the issue, such as make and model etc if a car</li><li>any information in Trader Tracking that would affect individual options</li><li>what steps the client has taken so far</li><li>if the client was victim of a rogue trader or scam</li></ul></div></details>
+                            </div>
                         </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Essential info to refer</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Essential info to refer gathered">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Essential info to refer missing">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Was enough information available to identify if a referral or transfer to any 3rd party organisation was needed? AND - Did the adviser gather all relevant information for all referrals or transfers?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.5vywcywy9cub" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Examples:<ul><li>checking Trading Standards protocols to see if civil assistance is available</li><li>any information requested by Trading Standards in a Trader Tracking notice</li><li>asking if the client has a copy of an advert they allege is misleading</li><li>asking for full product details for potentially unsafe items or misleading information about goods</li><li>asking if the client still has any item or packaging for potentially unsafe items or misleading information about goods</li><li>asking if cancellation information was provided for off-premises and distance contracts</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Correct law</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Correct legal basis advised">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Incorrect legal basis advised">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Was any legislative based advice that was provided appropriate and correct?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.faumjwx7l7ea" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Apply concepts:<ul><li>contract law</li><li>CRA</li><li>CCRs</li><li>CCA</li><li>other legal concepts included in adviser training material</li></ul>Burden of proof provided:<ul><li>when BOP is on C</li><li>when BOP is on T but T is offering reasonable redress</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Correct steps</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Correct steps provided">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Incorrect steps provided">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Did the adviser give practical advice with clear next steps?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.w49urewjpnnz" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Any steps should focus on the route most likely to resolve the issue:<ul><li>providing information about how the client can put themselves in the best possible position to take a complaint forward</li><li>providing any Trader Tracking information</li><li>taking into account the current stage the client is at</li><li>providing basic advice about potential criminal enforcement</li><li>providing information about ADR where appropriate</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Easy to understand</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Advice clear">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Advice not clear">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Was the contact carried out in a way that was clear, and easy for that client to understand and follow?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=kix.pxz1pmv0gr7c" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Advice given should be:<ul><li>tailored</li><li>structured</li><li>free of terminology and jargon</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Barriers addressed</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Barriers addressed">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Barriers not addressed">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Did the adviser address any potential barriers to the client progressing their complaint?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.tet7t3thmugg" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Barriers:<ul><li>the client wanting a remedy that they're not entitled to</li><li>the client wanting an organisation to take action on their behalf</li><li>discussing the impact of proof of purchase</li><li>discussing the impact of having T's contact details</li><li>discussing the impact of having no evidence where a T disputes an issue</li><li>the practicalities of taking formal action for low value contracts</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">OOS correct</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ OOS correct">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- OOS incorrect">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>If the contact was out of scope did the adviser handle it appropriately?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.qz2bezzh7gme" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content"><ul><li>explain the remit of the Consumer Service</li><li>provide, where possible, details of an organisation that can help</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Behaviour</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Good behaviour">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Unacceptable behaviour">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Was the adviser’s behaviour acceptable throughout?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">The adviser's behaviour should be acceptable at all times. Unacceptable behaviour includes:<ul><li>swearing or offensive language</li><li>abusive/prejudiced comments</li><li>aggression</li><li>dismissiveness</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Call handling</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Call handling good">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Call handling poor">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Did the adviser display acceptable call handling skills?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.unyobjej9lu5" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content"><ul><li>use acceptable greetings</li><li>give their name</li><li>ask if caller contacted previously</li><li>use welcoming tone</li><li>control call well</li><li>use hold appropriately</li></ul></div></details>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="notes-col">
+                        <textarea id="outcomeNotes" class="notes-textarea"></textarea>
+                        <button class="btn-copy" onclick="copyNotes('outcomeNotes')">Copy Outcome Notes</button>
                     </div>
                 </div>
-
-                <div class="qa-box">
-                    <div class="qa-box-header">Case Administration</div>
-                    <div class="qa-box-content">
-                        <div class="questions-col">
-                            
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Client details</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Client details captured correctly">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Client details not captured correctly">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Did the adviser obtain and accurately record the relevant details for the client?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Trader details</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Trader details captured correctly">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Trader details not captured correctly">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Did the adviser obtain and record relevant trader details?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Record type</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Case coded correctly">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Case coded incorrectly">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Was the contact coded correctly?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">Notes</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Notes correct">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Notes incorrect">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Are the case notes clear, accurate and formatted correctly?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-header">
-                                    <div class="question-title-area" onclick="toggleCard(this)">
-                                        <span class="expand-icon"></span>
-                                        <span class="question-title-text">RNS</span>
-                                    </div>
-                                    <div class="question-controls">
-                                        <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ RNS correct">✔</button>
-                                        <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- RNS incorrect">✘</button>
-                                        <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
-                                    </div>
-                                </div>
-                                <div class="question-body">
-                                    <p>Has the adviser referred, notified or signposted correctly?</p>
-                                    <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="notes-col">
-                            <textarea id="adminNotes" class="notes-textarea"></textarea>
-                            <button class="btn-copy" onclick="copyNotes('adminNotes')">Copy Admin Notes</button>
-                        </div>
-                    </div>
-                </div>
-
             </div>
+
+            <div class="qa-box">
+                <div class="qa-box-header">Case Administration</div>
+                <div class="qa-box-content">
+                    <div class="questions-col">
+                        
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Client details</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Client details correct">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Client details incorrect">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Did the adviser obtain and accurately record the relevant details for the client?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Adviser should capture:<ul><li>Full name and title</li><li>Address and postcode</li><li>Contact number and email</li><li>Appropriate flags for vulnerability</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Trader details</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Trader details correct">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Trader details incorrect">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Did the adviser obtain and record relevant trader details?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Adviser should capture:<ul><li>Full trading name</li><li>Trading address and postcode</li><li>Any website URL if applicable</li></ul></div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Record type</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Case coded correctly">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Case coded incorrectly">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Was the contact coded correctly?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">The adviser should code the complaint correctly on Casebook.</div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">Notes</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ Notes correct">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- Notes incorrect">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Are the case notes clear, accurate and formatted correctly?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">Clear enough for another adviser to understand:<ul><li>the issue</li><li>changes to previous information</li><li>any advice given</li></ul>Must be accurate and formatted correctly.</div></details>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title-area" onclick="toggleCard(this)">
+                                    <span class="expand-icon"></span>
+                                    <span class="question-title-text">RNS</span>
+                                </div>
+                                <div class="question-controls">
+                                    <button class="btn-qa yes" onclick="selectOption(this, 'yes')" data-note="+ RNS correct">✔</button>
+                                    <button class="btn-qa no" onclick="selectOption(this, 'no')" data-note="- RNS incorrect">✘</button>
+                                    <button class="btn-qa na" onclick="selectOption(this, 'na')">⊘</button>
+                                </div>
+                            </div>
+                            <div class="question-body">
+                                <p>Has the adviser referred, notified or signposted correctly?</p>
+                                <a href="https://docs.google.com/document/d/1-NdZ27uIykGskaYemp2LAbYBPBE8aVj7_0_99olnfiQ/edit#bookmark=id.axv06zw2e92u" target="_blank" class="info-link">Guidance Reference ↗</a>
+                                <details><summary>View more information</summary><div class="longer-content">The adviser needs to make sure any case information is referred, notified, or signposted correctly.</div></details>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="notes-col">
+                        <textarea id="adminNotes" class="notes-textarea"></textarea>
+                        <button class="btn-copy" onclick="copyNotes('adminNotes')">Copy Admin Notes</button>
+                    </div>
+                </div>
+            </div>
+
         </div>
-    </main>
+    </div>
+</main>
 
-    <script>
-        function toggleCard(element) {
-            const card = element.closest('.question-card');
-            card.classList.toggle('expanded');
-        }
+<script>
+    function toggleCard(element) {
+        const card = element.closest('.question-card');
+        card.classList.toggle('expanded');
+    }
 
-        function selectOption(btn, type) {
-            const controls = btn.closest('.question-controls');
-            const mainBox = btn.closest('.qa-box-content');
-            const textarea = mainBox.querySelector('.notes-textarea');
-            const possibleNotes = [];
-            
-            controls.querySelectorAll('.btn-qa').forEach(b => {
-                const n = b.getAttribute('data-note');
-                if (n) possibleNotes.push(n);
+    function selectOption(btn, type) {
+        const controls = btn.closest('.question-controls');
+        const mainBox = btn.closest('.qa-box-content');
+        const textarea = mainBox.querySelector('.notes-textarea');
+        const possibleNotes = [];
+        
+        controls.querySelectorAll('.btn-qa').forEach(b => {
+            const n = b.getAttribute('data-note');
+            if (n) possibleNotes.push(n);
+        });
+
+        controls.querySelectorAll('.btn-qa').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+
+        if (textarea) {
+            let currentVal = textarea.value;
+            possibleNotes.forEach(note => {
+                const escaped = note.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp('^' + escaped + '\\n?|\\n' + escaped, 'gm');
+                currentVal = currentVal.replace(regex, '').trim();
             });
-
-            controls.querySelectorAll('.btn-qa').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-
-            if (textarea) {
-                let currentVal = textarea.value;
-                possibleNotes.forEach(note => {
-                    const escaped = note.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                    const regex = new RegExp('^' + escaped + '\\n?|\\n' + escaped, 'gm');
-                    currentVal = currentVal.replace(regex, '').trim();
-                });
-                const selectedNote = btn.getAttribute('data-note');
-                if (selectedNote) {
-                    currentVal = currentVal ? currentVal + '\n' + selectedNote : selectedNote;
-                }
-                textarea.value = currentVal;
+            const selectedNote = btn.getAttribute('data-note');
+            if (selectedNote) {
+                currentVal = currentVal ? currentVal + '\n' + selectedNote : selectedNote;
             }
-            event.stopPropagation();
+            textarea.value = currentVal;
         }
+        event.stopPropagation();
+    }
 
-        function copyNotes(id) {
-            const copyText = document.getElementById(id);
-            copyText.select();
-            copyText.setSelectionRange(0, 99999); 
-            navigator.clipboard.writeText(copyText.value);
-            
-            const btn = event.target;
-            const originalText = btn.innerText;
-            btn.innerText = "COPIED!";
-            setTimeout(() => { btn.innerText = originalText; }, 2000);
-        }
-    </script>
+    function copyNotes(id) {
+        const copyText = document.getElementById(id);
+        copyText.select();
+        navigator.clipboard.writeText(copyText.value);
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "COPIED!";
+        setTimeout(() => { btn.innerText = originalText; }, 2000);
+    }
+</script>
 </body>
 </html>
